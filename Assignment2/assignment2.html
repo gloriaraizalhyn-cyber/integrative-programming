@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Grade Checker</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card {
+    background: #fff;
+    padding: 20px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    text-align: center;
+    width: 320px;
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px 0;
+    box-sizing: border-box;
+  }
+  button {
+    padding: 10px 16px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #result { font-weight: bold; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enter a grade</h2>
+    <input type="number" id="gradeInput" placeholder="e.g. 75" />
+    <button onClick="checkGrade()">Check</button>
+    <p id="result"></p>
+  </div>
+
+    <script>
+      function checkGrade() {
+      const gradeInput = document.getElementById("gradeInput").value;
+      const resultText = document.getElementById("result");
+
+      if (gradeInput === "") {
+          resultText.textContent = "Please enter a valid number.";
+          resultText.style.color = "red";
+          return;
+      }
+
+      const grade = Number(gradeInput);
+
+      if (grade >= 75) {
+          resultText.textContent = "Passed!";
+          resultText.style.color = "green";
+      } else {
+          resultText.textContent = "Failed";
+          resultText.style.color = "red";
+      }
+  }
+    </script>
+
+</body>
+</html>

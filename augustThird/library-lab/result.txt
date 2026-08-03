@@ -1,0 +1,3 @@
+greet: Welcome, Juana!
+total: 6000 
+status: Available
